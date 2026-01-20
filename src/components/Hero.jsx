@@ -55,26 +55,26 @@ const Hero = () => {
                 style={{ y, opacity }}
                 className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center"
             >
-                {/* Badge - Tech Style */}
+                {/* Badge Label */}
                 <motion.div
-                    initial={{ scale: 0.9, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 1, ease: 'easeOut' }}
-                    className="mb-8"
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                    className="text-sm md:text-base uppercase tracking-[0.3em] text-gray-500 mb-8 font-bold"
                 >
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-none border-x border-orange-500/50 bg-orange-50/50 text-orange-700 text-sm font-bold tracking-widest uppercase">
-                        <Globe size={12} />
-                        <span>Student AI Ecosystem</span>
-                    </div>
+                    A Revolutionary Leap Into
                 </motion.div>
 
-                {/* Headline */}
-                <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-navy-900 leading-[0.9] tracking-tighter mb-8 max-w-6xl relative">
+                {/* Headline - Kenesis Style */}
+                <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-navy-900 leading-[0.85] tracking-tighter mb-4 max-w-7xl relative">
                     <div className="block relative z-10 overflow-hidden">
-                        <SplitTextReveal delay={0.1}>We Build</SplitTextReveal>
+                        <SplitTextReveal delay={0.1}>FORGE</SplitTextReveal>{' '}
+                        <SplitTextReveal delay={0.3}>
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-600">YOUR</span>
+                        </SplitTextReveal>
                     </div>
-                    <div className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-600 pb-4 relative z-10 overflow-hidden">
-                        <SplitTextReveal delay={0.3}>AI Products.</SplitTextReveal>
+                    <div className="block relative z-10 overflow-hidden mt-2">
+                        <SplitTextReveal delay={0.5}>FUTURE</SplitTextReveal>
                     </div>
 
                     {/* Text Decorations */}
@@ -83,14 +83,16 @@ const Hero = () => {
                     </div>
                 </h1>
 
-                {/* Subdeadline */}
+                {/* Subheadline */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, delay: 0.6 }}
-                    className="max-w-2xl text-xl md:text-2xl text-gray-600 mb-12 leading-relaxed font-light"
+                    className="max-w-3xl text-lg md:text-xl text-gray-600 mb-16 leading-relaxed"
                 >
-                    <span className="text-navy-900 font-bold">ForgeX Labs</span> transforms student potential into professional power with <span className="border-b-2 border-orange-500/30">next-gen AI tools.</span>
+                    <span className="text-navy-900 font-bold">ForgeX Labs</span> empowers students with cutting-edge AI tools. 
+                    Transform your career journey with our suite of intelligent applications — from resume building 
+                    to portfolio creation,<span className="text-navy-900 font-semibold"> built by students, for students.</span>
                 </motion.div>
 
                 {/* CTAs */}

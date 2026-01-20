@@ -24,25 +24,39 @@ export const TextReveal = ({ children, className, delay = 0 }) => {
 export const SplitTextReveal = ({ children, className, delay = 0 }) => {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-10%" });
-    const text = children.toString();
+    
+    // Handle both string and JSX children
+    const text = typeof children === 'string' ? children : 
+                 (children?.props?.children || children);
 
     return (
-        <span ref={ref} className={className} aria-label={text}>
-            {text.split('').map((char, i) => (
+        <span ref={ref} className={className} aria-label={typeof text === 'string' ? text : ''}>
+            {typeof text === 'string' ? (
+                text.split('').map((char, i) => (
+                    <motion.span
+                        key={i}
+                        initial={{ opacity: 0, y: 50, rotateX: 90 }}
+                        animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 50, rotateX: 90 }}
+                        transition={{
+                            duration: 0.8,
+                            ease: [0.33, 1, 0.68, 1],
+                            delay: delay + (i * 0.03)
+                        }}
+                        style={{ display: 'inline-block', transformOrigin: 'bottom' }}
+                    >
+                        {char === ' ' ? '\u00A0' : char}
+                    </motion.span>
+                ))
+            ) : (
                 <motion.span
-                    key={i}
-                    initial={{ opacity: 0, y: 50, rotateX: 90 }}
-                    animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 50, rotateX: 90 }}
-                    transition={{
-                        duration: 0.8,
-                        ease: [0.33, 1, 0.68, 1],
-                        delay: delay + (i * 0.03) // Stagger each char by 30ms
-                    }}
-                    style={{ display: 'inline-block', transformOrigin: 'bottom' }}
+                    initial={{ opacity: 0, y: 50 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                    transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1], delay }}
+                    style={{ display: 'inline-block' }}
                 >
-                    {char === ' ' ? '\u00A0' : char}
+                    {children}
                 </motion.span>
-            ))}
+            )}
         </span>
     );
 }
